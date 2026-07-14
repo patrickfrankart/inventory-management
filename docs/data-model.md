@@ -1,6 +1,6 @@
 # Data model
 
-The initial schema is intentionally small but represents the relationships that make tenant isolation and inventory correctness meaningful.
+The target schema is intentionally small but represents the relationships that make tenant isolation and inventory correctness meaningful. Migrations are introduced by capability: the foundation creates organizations, users, and memberships; the inventory catalog and movement tables arrive with their respective vertical slices.
 
 ```mermaid
 erDiagram

@@ -53,9 +53,33 @@ Tenancy is enforced in the application layer and reflected in the database desig
 - [Development roadmap](docs/roadmap.md)
 - [Architecture decision records](docs/adr/README.md)
 
+## Run locally
+
+Prerequisites: Java 21+ and Docker Compose.
+
+```bash
+cp .env.example .env
+set -a
+. ./.env
+set +a
+docker compose up -d
+./mvnw verify
+./mvnw spring-boot:run
+```
+
+The API starts at `http://localhost:8080`. Its public readiness check is available at `GET /actuator/health`; all `/api/**` routes require a signed JWT. `GET /api/v1/me` demonstrates the tenant boundary by returning the user, organization, and roles drawn from verified token claims.
+
+Local database settings in `.env.example` match `compose.yaml`. The application requires `JWT_HMAC_SECRET` to start; source the copied `.env` file as shown above for local use. Its checked-in value is intentionally public and must never be used outside local development.
+
+To reset local database state during early development:
+
+```bash
+docker compose down -v
+```
+
 ## Project status
 
-**Foundation in progress.** The first milestone establishes the build, local PostgreSQL environment, baseline schema, health endpoint, and tenant-aware security boundary. Product workflows follow in small, independently reviewable increments.
+**Foundation in progress.** The first milestone establishes the build, local PostgreSQL environment, identity schema, health endpoint, and tenant-aware security boundary. Product workflows follow in small, independently reviewable increments.
 
 ## License
 

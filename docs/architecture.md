@@ -43,7 +43,7 @@ Dependencies point inward toward the domain/application code. Web and persistenc
 
 ## Security model
 
-Every authenticated user is a member of exactly one active organization in the first release. This avoids an ambiguous "current organization" selector while retaining a `memberships` table so multi-organization users can be introduced without a destructive migration.
+Every access token represents exactly one active organization. The `memberships` table permits a user to belong to more than one organization, but the token's verified `organization_id` establishes one unambiguous scope for each request. A future organization-switching workflow can issue a fresh token without a destructive data migration.
 
 | Role | Capabilities |
 | --- | --- |

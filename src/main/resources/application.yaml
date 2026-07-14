@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: stockroom
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/stockroom}
+    username: ${DATABASE_USERNAME:stockroom}
+    password: ${DATABASE_PASSWORD:stockroom}
+  flyway:
+    clean-disabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+stockroom:
+  security:
+    jwt:
+      hmac-secret: ${JWT_HMAC_SECRET}
